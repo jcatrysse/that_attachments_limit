@@ -1,0 +1,3 @@
+# Dutch strings go here for Rails i18n
+nl:
+  label_attachments_limit: Maximum aantal bestanden dat tegelijk geüpload kan worden
