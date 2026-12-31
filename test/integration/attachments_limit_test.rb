@@ -86,6 +86,17 @@ class AttachmentsLimitTest < Redmine::IntegrationTest
     assert_equal '7', Setting.plugin_that_attachments_limit['attachments_limit']
   end
 
+  # The browser refuses anything but a whole number from 1; what was saved before shows as it works
+  def test_the_field_takes_whole_numbers_only
+    log_user('admin', 'admin')
+    {'10x' => '10', '3x' => '3', '7' => '7', '' => '10', 'abc' => '10', nil => '10'}.each do |saved, shown|
+      set_limit(saved)
+      get '/settings/plugin/that_attachments_limit'
+      assert_response :success
+      assert_select 'input[type=number][min="1"][required]:not([step])[name=?][value=?]', 'settings[attachments_limit]', shown
+    end
+  end
+
   def test_non_admin_cannot_configure_the_limit
     set_limit('3')
     log_user('jsmith', 'jsmith')
